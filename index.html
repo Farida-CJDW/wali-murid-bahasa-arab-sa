@@ -4,10 +4,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166534">
   <title>WALI MURID BAHASA ARAB SA</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #f5f1df;
+      color: #24452f;
+    }
+
+    .kartu {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 25px;
+      background: white;
+      border-radius: 22px;
+      border-top: 7px solid #166534;
+      box-shadow: 0 8px 30px #00000015;
+      text-align: center;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin: auto auto 15px;
+      border: 2px solid #d4af37;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    h2 {
+      color: #166534;
+      margin: 8px 0;
+      font-size: 22px;
+    }
+
+    .keterangan {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 16px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 23px;
+      padding: 15px;
+      background: #166534;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .pesan {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 11px;
+      color: #999;
+    }
+  </style>
 </head>
+
 <body>
-  <h1>WALI MURID BAHASA ARAB SA</h1>
-  <p>Aplikasi informasi peserta ekstrakurikuler.</p>
+  <main class="kartu">
+
+    <div class="logo">🌿</div>
+
+    <h2>WALI MURID</h2>
+    <h2>BAHASA ARAB SA</h2>
+
+    <div class="keterangan">
+      Sistem Informasi Perkembangan Peserta Ekstrakurikuler
+      <br>
+      Yayasan Sunan Ampel Sidogiri Pasuruan
+    </div>
+
+    <form id="formLogin">
+      <label for="idBa">ID BA ANAK</label>
+      <input
+        id="idBa"
+        type="text"
+        maxlength="6"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        placeholder="Masukkan ID BA anak"
+        required
+      >
+
+      <label for="password">TANGGAL LAHIR</label>
+      <input
+        id="password"
+        type="password"
+        maxlength="8"
+        inputmode="numeric"
+        pattern="[0-9]{8}"
+        placeholder="DDMMYYYY"
+        required
+      >
+
+      <button type="submit">MASUK</button>
+    </form>
+
+    <div class="pesan" id="pesan"></div>
+
+    <div class="footer">
+      © BAHASA ARAB SA
+    </div>
+
+  </main>
+
+  <script>
+    document.getElementById("formLogin")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        document.getElementById("pesan").textContent =
+          "Layanan login sedang dalam tahap penyambungan.";
+      });
+  </script>
 </body>
 </html>
