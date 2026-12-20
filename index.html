@@ -429,27 +429,39 @@
             password: password
           });
 
-          if (hasil.ok && hasil.sesi) {
+                    if (hasil.ok && hasil.sesi) {
             sesiWali = hasil.sesi;
 
             document.getElementById("password").value = "";
 
-            pesan.textContent =
-              "Login berhasil. Selamat datang, " +
-              (hasil.nama || "Wali Murid") +
-              ". Koneksi akun berhasil.";
+            pesan.textContent = "Mengambil data hasil IMDA...";
 
-            pesan.style.color = "#166534";
+            const hasilNilai = await kirimPermintaan({
+              aksi: "waliHasilImda",
+              sesi: sesiWali
+            });
+
+            if (!hasilNilai.ok) {
+              pesan.textContent = hasilNilai.pesan ||
+                "Gagal mengambil hasil IMDA.";
+              pesan.style.color = "#b91c1c";
+              return;
+            }
+
+            const dataAnak = hasilNilai.hasil || [];
+
+            tampilkanDashboard(
+              hasil.nama,
+              hasil.idBa,
+              dataAnak.length ? dataAnak[0] : {}
+            );
 
           } else {
             sesiWali = "";
 
-            pesan.textContent =
-              hasil.pesan || "Login gagal.";
-
+            pesan.textContent = hasil.pesan || "Login gagal.";
             pesan.style.color = "#b91c1c";
           }
-
         } catch (error) {
           pesan.textContent =
             error.message || "Terjadi kesalahan koneksi.";
