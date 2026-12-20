@@ -219,6 +219,18 @@
       <button id="tombolMasuk" type="submit">MASUK</button>
     </form>
 
+
+        <section class="dashboard" id="dashboard">
+      <div class="identitas">
+        <h3 id="namaAnak"></h3>
+        <p>ID BA: <strong id="idAnak"></strong></p>
+        <p>Kelas: <strong id="kelasAnak">-</strong></p>
+        <p>Jenjang: <strong id="jenjangAnak">-</strong></p>
+      </div>
+
+      <div id="daftarNilai"></div>
+    </section>
+    
     <div class="pesan" id="pesan" aria-live="polite"></div>
 
     <div class="footer">
@@ -301,7 +313,86 @@
         form.submit();
       });
     }
+    
+        function amanHTML(teks) {
+      return String(teks == null || teks === "" ? "-" : teks)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
 
+    function buatBaris(judul, nilai) {
+      return `
+        <div class="baris-nilai">
+          <span>${amanHTML(judul)}</span>
+          <strong>${amanHTML(nilai)}</strong>
+        </div>
+      `;
+    }
+
+    function tampilkanDashboard(nama, idBa, item) {
+      document.getElementById("namaAnak").textContent =
+        nama || item.nama || "Peserta";
+
+      document.getElementById("idAnak").textContent = idBa;
+      document.getElementById("kelasAnak").textContent =
+        item.kelas || "-";
+      document.getElementById("jenjangAnak").textContent =
+        item.jenjang || "-";
+
+      const bagian = document.getElementById("daftarNilai");
+
+      if (!item || !item.idBa) {
+        bagian.innerHTML =
+          '<div class="keterangan-kosong">Data hasil IMDA belum tersedia.</div>';
+      } else {
+        let html = "";
+
+        html += `
+          <div class="kartu-nilai">
+            <h3>HASIL IMDA SEMESTER 1</h3>
+            ${buatBaris("Tamrin 1", item.tamrin1S1)}
+            ${buatBaris("Tamrin 2", item.tamrin2S1)}
+            ${buatBaris("IMDA 1", item.imda1S1)}
+            ${buatBaris("Pengurangan", item.penguranganS1)}
+            ${buatBaris("Jumlah Nilai", item.jumlahS1)}
+            ${buatBaris("Rata-rata", item.rataS1)}
+            ${buatBaris("Peringkat Semester 1", item.rankS1)}
+          </div>
+        `;
+
+        html += `
+          <div class="kartu-nilai">
+            <h3>HASIL IMDA SEMESTER 2</h3>
+            ${buatBaris("Tamrin 1", item.tamrin1S2)}
+            ${buatBaris("Tamrin 2", item.tamrin2S2)}
+            ${buatBaris("IMDA 2", item.imda2S2)}
+            ${buatBaris("Pengurangan", item.penguranganS2)}
+            ${buatBaris("Jumlah Nilai", item.jumlahS2)}
+            ${buatBaris("Rata-rata", item.rataS2)}
+            ${buatBaris("Peringkat Semester 2", item.rankS2)}
+          </div>
+        `;
+
+        html += `
+          <div class="kartu-nilai nilai-akhir">
+            <h3>NILAI AKHIR</h3>
+            ${buatBaris("Nilai Akhir", item.nilaiAkhir)}
+            ${buatBaris("Peringkat Akhir", item.rankingAkhir)}
+          </div>
+        `;
+
+        bagian.innerHTML = html;
+      }
+
+      document.getElementById("formLogin").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+      document.getElementById("pesan").textContent = "";
+    }
+    
+    
     document.getElementById("formLogin")
       .addEventListener("submit", async function(event) {
 
